@@ -1,0 +1,21 @@
+=== TASK 1: Housing Prices Near Transit ===
+Slope: -0.7262
+Intercept: 45.8514
+Predicted price at 500m: 42.22 (10,000 NTD/ping)
+Explanation (c): The negative slope (-0.73) shows that house price decreases by about 0.73 units (7,300 New Taiwan dollars per ping) for every additional 100 meters away from the nearest MRT station.
+
+=== TASK 2: Yacht Resistance ===
+Linear Fold RMSEs: [9.01, 8.21, 10.67, 8.71, 8.15] | Mean: 8.95
+Quadratic Fold RMSEs: [4.29, 3.86, 4.92, 4.13, 3.74] | Mean: 4.19
+Model Choice (c): The quadratic (degree-2) model is much better because its mean CV RMSE (4.19) is less than half of the linear baseline (8.95), capturing the curved relationship between Froude number and resistance.
+
+=== TASK 3: Concrete Compressive Strength ===
+Training rows: 804, Test rows: 201
+Linear Baseline Mean CV RMSE: 10.20 MPa
+Best Tuned Mean CV RMSE: 6.09 MPa (degree=3, alpha=0.01 or 0.1)
+Test RMSE: 6.52 MPa | Test MAE: 4.89 MPa
+
+Explanation (d):
+1. Comparison: The tuned polynomial Ridge model reduced the mean CV RMSE from 10.20 MPa down to 6.09 MPa because concrete strength depends on non-linear combinations of ingredients and curing age.
+2. Degree-2 Interaction Term: "Cement * Water" (or "Cement * Age") is an example of a degree-2 interaction term.
+3. Why Scaling Belongs Inside the Pipeline: Putting StandardScaler inside the Pipeline ensures that the mean and standard deviation are computed strictly from the 4 training folds during each cross-validation split, preventing data leakage from the validation fold.
